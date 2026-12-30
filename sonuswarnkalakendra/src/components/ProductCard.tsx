@@ -57,7 +57,7 @@ export function ProductCard({ product, priority = false }: { product: ProductRec
           alt={product.name}
           width={640}
           height={480}
-          loading={priority ? "eager" : "lazy"}
+          loading="eager"
           fetchPriority={priority ? "high" : "low"}
           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
