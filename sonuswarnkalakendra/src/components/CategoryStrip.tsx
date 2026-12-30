@@ -10,7 +10,10 @@ export function CategoryStrip() {
       <section className="mx-auto max-w-none px-4 py-6 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
           {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="glass-luxury-card h-32 animate-pulse rounded-2xl" />
+            <div key={i} className="glass-luxury-card rounded-2xl p-2.5">
+              <div className="image-skeleton-shell aspect-square animate-pulse rounded-xl" />
+              <div className="mx-auto mt-3 h-3 w-3/4 rounded-full bg-gold/20" />
+            </div>
           ))}
         </div>
       </section>
