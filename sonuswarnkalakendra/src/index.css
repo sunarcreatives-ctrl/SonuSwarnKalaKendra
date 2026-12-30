@@ -491,3 +491,17 @@ header nav a:focus-visible * {
   opacity: 1 !important;
 }
 /* Keep inactive controls on their original Gold/Burgundy glass palette. */
+
+
+/* Fix selected catalogue pills: keep glass reflections behind plain text labels. */
+.btn-golden-glass::before,
+.btn-burgundy-glass::before,
+.btn-golden-glass::after,
+.btn-burgundy-glass::after {
+  z-index: -1 !important;
+}
+.btn-golden-glass,
+.btn-burgundy-glass {
+  isolation: isolate;
+  position: relative;
+}
