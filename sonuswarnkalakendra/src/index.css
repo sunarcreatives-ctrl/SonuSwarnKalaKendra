@@ -545,3 +545,38 @@ a.glass-gold-pill *,
 .btn-golden-glass::after {
   pointer-events: none !important;
 }
+
+
+/* Final state correction: default buttons stay in their normal brand colours.
+   Only the button being pressed turns brighter red; page-load/current links do not. */
+header nav a[aria-current="page"] {
+  background: transparent !important;
+  color: #3b2118 !important;
+  -webkit-text-fill-color: #3b2118 !important;
+  box-shadow: none !important;
+}
+header nav a[aria-current="page"] * {
+  color: #3b2118 !important;
+  -webkit-text-fill-color: #3b2118 !important;
+}
+:where(button, a, [role="button"], input[type="button"], input[type="submit"]):focus,
+:where(button, a, [role="button"], input[type="button"], input[type="submit"]):focus-visible,
+:where(a.active, a[aria-current="page"], button[aria-pressed="true"], [role="button"][aria-pressed="true"]) {
+  /* Focus and current-page states must not force the red pressed colour. */
+  background-color: revert !important;
+  box-shadow: revert !important;
+}
+:where(button, a, [role="button"], input[type="button"], input[type="submit"]):focus {
+  outline-color: rgba(166,124,30,.55);
+}
+:where(button, a, [role="button"], input[type="button"], input[type="submit"]):active {
+  background: linear-gradient(135deg, #d94a5b 0%, #bd263d 52%, #94182d 100%) !important;
+  border-color: rgba(255,255,255,.9) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: 0 7px 18px rgba(148,24,45,.28), inset 0 1.5px 1px rgba(255,255,255,.42) !important;
+}
+:where(button, a, [role="button"], input[type="button"], input[type="submit"]):active * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
