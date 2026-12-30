@@ -81,7 +81,7 @@ export function ImageWithFallback({
         className={`${className} image-skeleton-image ${loaded ? 'is-image-loaded' : ''}`}
         width={width ?? 640}
         height={height ?? 640}
-        loading={loading ?? 'lazy'}
+        loading={loading ?? 'eager'}
         fetchPriority={fetchPriority}
         decoding="async"
         onLoad={(event) => {
