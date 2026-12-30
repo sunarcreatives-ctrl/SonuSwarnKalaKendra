@@ -79,7 +79,7 @@ export function HomePage() {
     'Trusted by Families Across Ballia',
   ];
 
-  const phone = settings?.phone_number || '+91 98765 43210';
+  const phone = '+91 91404 75195 / +91 84004 95890';
   const whatsappDirect = `https://wa.me/${normalizeWhatsAppNumber(
     settings?.whatsapp_number || '919876543210',
   )}?text=${encodeURIComponent(
@@ -334,7 +334,7 @@ export function HomePage() {
                 <Phone className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" />
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-espresso/60">
-                    Phone Number
+                    Phone Numbers
                   </p>
                   <a
                     href={formatTelHref(phone)}
