@@ -11,7 +11,7 @@ export function Footer() {
   const storeName = settings?.store_name || 'Sonu Swarn Kala Kendra';
   const tagline = settings?.tagline || 'Tradition • Elegance • Trust';
   const sinceText = settings?.since_text || 'A Symbol of Trust Since 1990';
-  const phone = settings?.phone_number || '+91 98765 43210';
+  const phone = '+91 91404 75195 / +91 84004 95890';
   const email = settings?.email || 'contact@sonuswarnkalakendra.com';
   const fullAddress = `${settings?.address_line || 'Okdenganj Chauraha, Town Hall Road'}, ${
     settings?.city || 'Ballia'
@@ -22,7 +22,7 @@ export function Footer() {
     settings?.footer_copyright || '© 2026 Sonu Swarn Kala Kendra. All Rights Reserved.';
 
   const whatsappDirect = `https://wa.me/${normalizeWhatsAppNumber(
-    settings?.whatsapp_number || '919876543210',
+    settings?.whatsapp_number || '919140475195',
   )}`;
 
   return (
