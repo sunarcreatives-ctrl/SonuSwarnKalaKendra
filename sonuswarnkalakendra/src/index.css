@@ -164,3 +164,95 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-gallery-slide { animation-duration: 1ms; }
 }
+
+
+/* Luxury motion system: subtle entrance, hover depth and gold shimmer */
+@keyframes luxury-rise-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes luxury-soft-zoom {
+  from { opacity: 0; transform: scale(0.975); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes gold-sheen {
+  0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  18% { opacity: .7; }
+  55%, 100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+}
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* Page sections arrive with a soft editorial reveal */
+main > * {
+  animation: luxury-rise-in 650ms cubic-bezier(.2,.75,.25,1) both;
+}
+main > *:nth-child(2) { animation-delay: 80ms; }
+main > *:nth-child(3) { animation-delay: 140ms; }
+main > *:nth-child(4) { animation-delay: 190ms; }
+
+/* Jewellery photography gets a restrained premium hover */
+main img {
+  transition: transform 700ms cubic-bezier(.2,.75,.25,1), filter 700ms ease;
+}
+main a:hover img {
+  transform: scale(1.035);
+}
+
+/* Product and content surfaces lift gently on hover */
+.glass-luxury-card,
+.glass-gold-pill {
+  transition: transform 350ms cubic-bezier(.2,.75,.25,1), box-shadow 350ms ease, border-color 350ms ease;
+}
+.glass-luxury-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px -14px rgba(92,24,18,.2), inset 0 1px 0 rgba(255,255,255,.9);
+  border-color: rgba(212,175,55,.65);
+}
+
+/* Moving light reflection on primary calls to action */
+.btn-golden-glass::after,
+.btn-burgundy-glass::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+}
+.btn-golden-glass:hover::after,
+.btn-burgundy-glass:hover::after {
+  animation: gold-sheen 900ms ease-out;
+}
+
+/* Navigation and floating controls feel responsive */
+header {
+  transition: box-shadow 300ms ease, background-color 300ms ease;
+}
+header:has(nav:hover) {
+  box-shadow: 0 10px 28px -20px rgba(82,11,19,.45);
+}
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+button:active, a.btn-golden-glass:active, a.btn-burgundy-glass:active {
+  transform: scale(.975);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > *, main > *:nth-child(n) {
+    animation: none !important;
+  }
+  main img, .glass-luxury-card, .glass-gold-pill {
+    transition: none !important;
+  }
+  main a:hover img { transform: none; }
+  .btn-golden-glass:hover::after, .btn-burgundy-glass:hover::after {
+    animation: none !important;
+  }
+}
