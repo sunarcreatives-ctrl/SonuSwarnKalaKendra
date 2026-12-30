@@ -78,19 +78,23 @@ export function Header() {
               <span>Categories</span>
               <ChevronDown className="h-3.5 w-3.5" />
             </button>
-            {categoriesOpen && categories.length > 0 && (
-              <div className="absolute left-0 top-full z-[110] w-60 pt-3">
-                <div className="glass-luxury-card relative rounded-2xl border border-gold/40 p-2 shadow-2xl">
-                {categories.map((cat) => (
-                  <Link
-                    key={cat.id}
-                    to={`/categories/${cat.slug}`}
-                    onClick={() => setCategoriesOpen(false)}
-                    className="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium text-espresso transition hover:bg-gold/15 hover:text-burgundy"
-                  >
-                    <span>{cat.name}</span>
-                  </Link>
-                ))}
+            {categoriesOpen && (
+              <div className="absolute left-0 top-full z-[9999] w-60 pt-3">
+                <div className="glass-luxury-card relative rounded-2xl border border-gold/50 bg-white p-2 text-espresso shadow-2xl">
+                  {categories.length > 0 ? (
+                    categories.map((cat) => (
+                      <Link
+                        key={cat.id}
+                        to={`/categories/${cat.slug}`}
+                        onClick={() => setCategoriesOpen(false)}
+                        className="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium text-espresso transition hover:bg-gold/15 hover:text-burgundy"
+                      >
+                        <span>{cat.name}</span>
+                      </Link>
+                    ))
+                  ) : (
+                    <p className="px-3 py-2 text-sm font-medium text-espresso">No categories available</p>
+                  )}
                 </div>
               </div>
             )}
