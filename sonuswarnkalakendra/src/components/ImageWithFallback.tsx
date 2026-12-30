@@ -46,7 +46,11 @@ export function ImageWithFallback({
   const [useOriginal, setUseOriginal] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const source = src || fallbackSrc;
-  const targetWidth = Math.min(Math.max(width ?? 640, 1), 1600);
+  const requestedWidth = typeof width === 'number' ? width : Number(width);
+  const targetWidth = Math.min(
+    Math.max(Number.isFinite(requestedWidth) ? requestedWidth : 640, 1),
+    1600,
+  );
   const optimizedSrc = getOptimizedImageUrl(source, targetWidth);
   const resolvedSrc = errored
     ? fallbackSrc
