@@ -19,7 +19,7 @@ export function ContactNumberPicker() {
 
       const href = link.getAttribute('href') || '';
       const isCall = href.startsWith('tel:');
-      const isWhatsApp = /wa\\.me|whatsapp\\.com/i.test(href) || link.getAttribute('aria-label') === 'WhatsApp';
+      const isWhatsApp = /wa\.me|whatsapp\.com/i.test(href) || link.getAttribute('aria-label') === 'WhatsApp';
       if (!isCall && !isWhatsApp) return;
 
       event.preventDefault();
