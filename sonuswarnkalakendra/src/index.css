@@ -408,3 +408,24 @@ button:not(.btn-golden-glass):not(.btn-burgundy-glass) svg {
   color: currentColor;
   opacity: 1;
 }
+
+
+/* Keep button labels readable after click/focus: use a soft white-grey text */
+button:active,
+button:focus,
+button:focus-visible,
+a[role="button"]:active,
+a[role="button"]:focus,
+a[role="button"]:focus-visible {
+  color: #6b7280 !important;
+  -webkit-text-fill-color: #6b7280 !important;
+}
+button:active *,
+button:focus *,
+button:focus-visible *,
+a[role="button"]:active *,
+a[role="button"]:focus *,
+a[role="button"]:focus-visible * {
+  color: #6b7280 !important;
+  -webkit-text-fill-color: #6b7280 !important;
+}
