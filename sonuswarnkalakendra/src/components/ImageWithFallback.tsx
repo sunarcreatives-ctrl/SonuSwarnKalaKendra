@@ -6,9 +6,28 @@ interface ImageWithFallbackProps
   fallbackSrc?: string;
 }
 
+function getOptimizedImageUrl(src: string, width: number): string {
+  // Supabase Storage can resize public assets and automatically serve WebP.
+  // Keep external URLs, local assets, signed URLs, and non-Storage URLs unchanged.
+  if (!src.includes('/storage/v1/object/public/')) return src;
+  try {
+    const url = new URL(src);
+    url.pathname = url.pathname.replace(
+      '/storage/v1/object/public/',
+      '/storage/v1/render/image/public/',
+    );
+    url.searchParams.set('width', String(width));
+    url.searchParams.set('quality', '75');
+    url.searchParams.set('resize', 'contain');
+    return url.toString();
+  } catch {
+    return src;
+  }
+}
+
 /**
- * Reserves the image's layout space immediately, paints a lightweight skeleton,
- * then fades the real image in after the browser has decoded it.
+ * Reserves layout space, shows a skeleton, and fades in an optimized image.
+ * If Storage transformations are unavailable, retries the original URL.
  */
 export function ImageWithFallback({
   src,
@@ -24,13 +43,22 @@ export function ImageWithFallback({
   ...rest
 }: ImageWithFallbackProps) {
   const [errored, setErrored] = useState(false);
+  const [useOriginal, setUseOriginal] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  const resolvedSrc = !src || errored ? fallbackSrc : src;
+  const source = src || fallbackSrc;
+  const targetWidth = Math.min(Math.max(width ?? 640, 1), 1600);
+  const optimizedSrc = getOptimizedImageUrl(source, targetWidth);
+  const resolvedSrc = errored
+    ? fallbackSrc
+    : useOriginal
+      ? source
+      : optimizedSrc;
 
   useEffect(() => {
     setLoaded(false);
     setErrored(false);
-  }, [resolvedSrc]);
+    setUseOriginal(false);
+  }, [source]);
 
   return (
     <span
@@ -49,7 +77,7 @@ export function ImageWithFallback({
         className={`${className} image-skeleton-image ${loaded ? 'is-image-loaded' : ''}`}
         width={width ?? 640}
         height={height ?? 640}
-        loading={loading ?? 'eager'}
+        loading={loading ?? 'lazy'}
         fetchPriority={fetchPriority}
         decoding="async"
         onLoad={(event) => {
@@ -57,7 +85,10 @@ export function ImageWithFallback({
           onLoad?.(event);
         }}
         onError={(event) => {
-          if (!errored && fallbackSrc !== resolvedSrc) {
+          if (!useOriginal && optimizedSrc !== source) {
+            setUseOriginal(true);
+            setLoaded(false);
+          } else if (!errored && fallbackSrc !== source) {
             setErrored(true);
             setLoaded(false);
           } else {
