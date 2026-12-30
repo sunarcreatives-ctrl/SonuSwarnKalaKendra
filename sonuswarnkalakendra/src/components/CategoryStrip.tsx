@@ -11,7 +11,7 @@ export function CategoryStrip() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="glass-luxury-card rounded-2xl p-2.5">
-              <div className="image-skeleton-shell aspect-square animate-pulse rounded-xl" />
+              <div className="image-skeleton-shimmer aspect-square w-full animate-pulse rounded-xl" />
               <div className="mx-auto mt-3 h-3 w-3/4 rounded-full bg-gold/20" />
             </div>
           ))}
