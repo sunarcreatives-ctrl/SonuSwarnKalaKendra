@@ -48,18 +48,19 @@
     color: #3a1f0d;
     background: linear-gradient(
       135deg,
-      rgba(255, 248, 225, 0.48) 0%,
-      rgba(244, 217, 138, 0.38) 38%,
-      rgba(212, 175, 55, 0.48) 72%,
-      rgba(255, 243, 200, 0.52) 100%
+      rgba(255, 252, 235, 0.68) 0%,
+      rgba(255, 225, 132, 0.58) 32%,
+      rgba(212, 175, 55, 0.68) 70%,
+      rgba(255, 247, 211, 0.72) 100%
     );
-    border: 1px solid rgba(212, 175, 55, 0.75);
-    backdrop-filter: blur(22px) saturate(155%);
-    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    border: 1px solid rgba(255, 224, 133, 0.95);
+    backdrop-filter: blur(18px) saturate(185%);
+    -webkit-backdrop-filter: blur(18px) saturate(185%);
     box-shadow:
-      0 8px 22px -6px rgba(166, 124, 30, 0.42),
-      inset 0 1px 1px rgba(255, 255, 255, 0.92),
-      inset 0 -2px 5px rgba(166, 124, 30, 0.22);
+      0 10px 26px -7px rgba(166, 124, 30, 0.48),
+      inset 0 1.5px 1px rgba(255, 255, 255, 1),
+      inset 0 -2px 7px rgba(166, 124, 30, 0.28),
+      0 0 0 1px rgba(255,255,255,0.28);
   }
 
   .btn-golden-glass::before {
@@ -68,7 +69,7 @@
     inset: 1px 2px auto 2px;
     height: 46%;
     border-radius: 9999px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.04));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.08));
     pointer-events: none;
   }
 
@@ -86,17 +87,18 @@
     @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55;
     background: linear-gradient(
       135deg,
-      rgba(158, 35, 50, 0.58) 0%,
-      rgba(122, 22, 34, 0.66) 52%,
-      rgba(82, 11, 19, 0.74) 100%
+      rgba(190, 48, 65, 0.78) 0%,
+      rgba(145, 27, 43, 0.84) 48%,
+      rgba(91, 12, 24, 0.88) 100%
     );
-    border: 1px solid rgba(244, 226, 176, 0.5);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 226, 184, 0.78);
+    backdrop-filter: blur(18px) saturate(175%);
+    -webkit-backdrop-filter: blur(18px) saturate(175%);
     box-shadow:
-      0 10px 24px -6px rgba(82, 11, 19, 0.48),
-      inset 0 1px 1px rgba(255, 240, 210, 0.45),
-      inset 0 -2px 5px rgba(40, 4, 8, 0.4);
+      0 12px 28px -7px rgba(82, 11, 19, 0.52),
+      inset 0 1.5px 1px rgba(255, 245, 225, 0.72),
+      inset 0 -2px 7px rgba(40, 4, 8, 0.38),
+      0 0 0 1px rgba(255,255,255,0.12);
   }
 
   .btn-burgundy-glass::before {
@@ -105,7 +107,7 @@
     inset: 1px 3px auto 3px;
     height: 44%;
     border-radius: 9999px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.02));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.04));
     pointer-events: none;
   }
 
@@ -222,7 +224,7 @@ main a:hover img {
   left: 0;
   width: 34%;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.68), transparent);
   transform: translateX(-140%) skewX(-18deg);
 }
 .btn-golden-glass:hover::after,
