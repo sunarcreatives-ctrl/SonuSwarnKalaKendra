@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   MessageCircle,
   Minus,
   Phone,
@@ -137,6 +139,16 @@ export function ProductDetailPage() {
     .filter((p) => p.id !== product.id && p.category_id === product.category_id)
     .slice(0, 4);
 
+  const showPreviousImage = () => {
+    setActiveImageIndex((current) => (current - 1 + images.length) % images.length);
+  };
+
+  const showNextImage = () => {
+    setActiveImageIndex((current) => (current + 1) % images.length);
+  };
+
+  const touchStartX = { current: 0 };
+
   const handleAdd = () => {
     addToCart(product, quantity);
     showToast('Added to Cart', 'success', `${quantity} × ${product.name}`);
@@ -167,7 +179,18 @@ export function ProductDetailPage() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Gallery */}
           <div className="lg:col-span-6">
-            <div className="relative aspect-square overflow-hidden rounded-3xl border border-gold/40 bg-white">
+            <div
+              className="relative aspect-square overflow-hidden rounded-3xl border border-gold/40 bg-white"
+              onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? 0; }}
+              onTouchEnd={(event) => {
+                const endX = event.changedTouches[0]?.clientX ?? touchStartX.current;
+                const distance = endX - touchStartX.current;
+                if (Math.abs(distance) > 45 && images.length > 1) {
+                  if (distance < 0) showNextImage();
+                  else showPreviousImage();
+                }
+              }}
+            >
               {discount !== null && (
                 <span className="absolute right-4 top-4 z-10 rounded-full bg-gradient-to-r from-burgundy to-burgundy-dark px-3 py-1 text-xs font-bold text-white shadow">
                   {discount}% OFF
@@ -179,6 +202,29 @@ export function ProductDetailPage() {
                 alt={product.name}
                 className="h-full w-full object-cover"
               />
+              {images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={showPreviousImage}
+                    aria-label="Previous product image"
+                    className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold/50 bg-white/90 text-burgundy shadow-lg transition hover:scale-105 hover:bg-white"
+                  >
+                    <ChevronLeft className="h-6 w-6" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={showNextImage}
+                    aria-label="Next product image"
+                    className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold/50 bg-white/90 text-burgundy shadow-lg transition hover:scale-105 hover:bg-white"
+                  >
+                    <ChevronRight className="h-6 w-6" />
+                  </button>
+                  <span className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">
+                    {activeImageIndex + 1} / {images.length}
+                  </span>
+                </>
+              )}
             </div>
 
             {images.length > 1 && (
