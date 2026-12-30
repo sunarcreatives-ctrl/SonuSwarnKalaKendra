@@ -410,46 +410,56 @@ button:not(.btn-golden-glass):not(.btn-burgundy-glass) svg {
 }
 
 
-/* Keep button labels readable after click/focus: use a soft white-grey text */
+/* Reliable button contrast and red selected/clicked state */
+header nav a {
+  color: #3b2118;
+  -webkit-text-fill-color: #3b2118;
+  position: relative;
+  isolation: isolate;
+}
+header nav a[aria-current="page"],
+header nav a.btn-burgundy-glass {
+  background: linear-gradient(135deg, #c6283d 0%, #a9152b 55%, #7a1622 100%) !important;
+  border: 1px solid rgba(255,255,255,.82) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: 0 7px 18px rgba(122,22,34,.28), inset 0 1.5px 1px rgba(255,255,255,.48) !important;
+}
+header nav a[aria-current="page"] *,
+header nav a.btn-burgundy-glass * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 2;
+}
+
+/* On click/focus, make the selected control red and keep its label white */
 button:active,
 button:focus,
 button:focus-visible,
 a[role="button"]:active,
 a[role="button"]:focus,
-a[role="button"]:focus-visible {
-  color: #6b7280 !important;
-  -webkit-text-fill-color: #6b7280 !important;
+a[role="button"]:focus-visible,
+header nav a:active,
+header nav a:focus,
+header nav a:focus-visible {
+  background: linear-gradient(135deg, #d33a4d 0%, #b51f35 55%, #861629 100%) !important;
+  border-color: rgba(255,255,255,.88) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: 0 0 0 3px rgba(190,35,55,.16), 0 8px 20px rgba(122,22,34,.24), inset 0 1px 0 rgba(255,255,255,.48) !important;
 }
 button:active *,
 button:focus *,
 button:focus-visible *,
 a[role="button"]:active *,
 a[role="button"]:focus *,
-a[role="button"]:focus-visible * {
-  color: #6b7280 !important;
-  -webkit-text-fill-color: #6b7280 !important;
-}
-
-
-/* Soft blush-red feedback for clicked and focused controls */
-button:active,
-button:focus,
-button:focus-visible,
-a[role="button"]:active,
-a[role="button"]:focus,
-a[role="button"]:focus-visible {
-  background-color: rgba(220, 95, 105, 0.16) !important;
-  border-color: rgba(190, 55, 70, 0.42) !important;
-  color: #6b2630 !important;
-  -webkit-text-fill-color: #6b2630 !important;
-  box-shadow: 0 0 0 3px rgba(210, 75, 90, 0.12), inset 0 1px 0 rgba(255,255,255,.72) !important;
-}
-button:active *,
-button:focus *,
-button:focus-visible *,
-a[role="button"]:active *,
-a[role="button"]:focus *,
-a[role="button"]:focus-visible * {
-  color: #6b2630 !important;
-  -webkit-text-fill-color: #6b2630 !important;
+a[role="button"]:focus-visible *,
+header nav a:active *,
+header nav a:focus *,
+header nav a:focus-visible * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  opacity: 1 !important;
 }
