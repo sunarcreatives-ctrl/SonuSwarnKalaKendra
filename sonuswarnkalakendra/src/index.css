@@ -463,3 +463,31 @@ header nav a:focus-visible * {
   -webkit-text-fill-color: #fff !important;
   opacity: 1 !important;
 }
+
+
+/* Site-wide selected/clicked state for ALL buttons and button-like links.
+   This intentionally covers header, mobile menu, product cards, filters,
+   cart drawer, dialogs, and nested actions — not only the Home nav item. */
+:where(button, a, [role="button"], input[type="button"], input[type="submit"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(button, a, [role="button"], input[type="button"], input[type="submit"]):focus,
+:where(button, a, [role="button"], input[type="button"], input[type="submit"]):focus-visible,
+:where(button, a, [role="button"], input[type="button"], input[type="submit"]):active,
+:where(a.active, a[aria-current="page"], button[aria-pressed="true"], [role="button"][aria-pressed="true"]) {
+  background: linear-gradient(135deg, #d94a5b 0%, #bd263d 52%, #94182d 100%) !important;
+  background-color: #bd263d !important;
+  border-color: rgba(255,255,255,.9) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: 0 7px 18px rgba(148,24,45,.28), inset 0 1.5px 1px rgba(255,255,255,.42) !important;
+}
+:where(button, a, [role="button"], input[type="button"], input[type="submit"]):focus *,
+:where(button, a, [role="button"], input[type="button"], input[type="submit"]):focus-visible *,
+:where(button, a, [role="button"], input[type="button"], input[type="submit"]):active *,
+:where(a.active, a[aria-current="page"], button[aria-pressed="true"], [role="button"][aria-pressed="true"]) * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  opacity: 1 !important;
+}
+/* Keep inactive controls on their original Gold/Burgundy glass palette. */
