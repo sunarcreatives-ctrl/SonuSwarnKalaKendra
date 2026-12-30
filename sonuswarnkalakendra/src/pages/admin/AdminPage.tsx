@@ -105,15 +105,27 @@ export function AdminPage() {
         supabase.from('homepage_sections').select('*').order('display_order', { ascending: true }),
       ]);
 
-      const err =
-        prodRes.error || catRes.error || rateRes.error || metalRes.error || secRes.error;
-      if (err) throw err;
+      const errors: string[] = [];
+      const recordError = (label: string, error: { message: string } | null) => {
+        if (error) errors.push(`${label}: ${error.message}`);
+      };
 
-      setAdminProducts((prodRes.data ?? []) as ProductRecord[]);
-      setAdminCategories((catRes.data ?? []) as CategoryRecord[]);
-      setAdminRates((rateRes.data ?? []) as MetalRateRecord[]);
-      setAdminMetals((metalRes.data ?? []) as MetalRecord[]);
-      setAdminSections((secRes.data ?? []) as HomepageSectionRecord[]);
+      recordError('Products', prodRes.error);
+      recordError('Categories', catRes.error);
+      recordError('Metal rates', rateRes.error);
+      recordError('Metals', metalRes.error);
+      recordError('Homepage sections', secRes.error);
+
+      // Keep working sections available even if one independent query fails.
+      if (!prodRes.error) setAdminProducts((prodRes.data ?? []) as ProductRecord[]);
+      if (!catRes.error) setAdminCategories((catRes.data ?? []) as CategoryRecord[]);
+      if (!rateRes.error) setAdminRates((rateRes.data ?? []) as MetalRateRecord[]);
+      if (!metalRes.error) setAdminMetals((metalRes.data ?? []) as MetalRecord[]);
+      if (!secRes.error) setAdminSections((secRes.data ?? []) as HomepageSectionRecord[]);
+
+      if (errors.length) {
+        showToast('Some admin data could not be loaded', 'error', errors.join(' | '));
+      }
     } catch (err) {
       showToast(
         'Failed to load admin records',
