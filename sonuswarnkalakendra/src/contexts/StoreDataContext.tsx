@@ -123,36 +123,42 @@ export function StoreDataProvider({ children }: { children: React.ReactNode }) {
           .order('created_at', { ascending: false }),
       ]);
 
-      const firstError =
-        settingsRes.error ||
-        themeRes.error ||
-        sectionsRes.error ||
-        ratesRes.error ||
-        metalsRes.error ||
-        categoriesRes.error ||
-        productsRes.error;
+      const errors: string[] = [];
+      const recordError = (label: string, error: { message: string } | null) => {
+        if (error) errors.push(`${label}: ${error.message}`);
+      };
 
-      if (firstError) {
-        throw new Error(firstError.message);
+      recordError('Store settings', settingsRes.error);
+      recordError('Website theme', themeRes.error);
+      recordError('Homepage sections', sectionsRes.error);
+      recordError('Metal rates', ratesRes.error);
+      recordError('Metals', metalsRes.error);
+      recordError('Categories', categoriesRes.error);
+      recordError('Products', productsRes.error);
+
+      // Apply each successful result independently. A failure in an unrelated
+      // query (for example the products relationship) must not blank categories.
+      if (!settingsRes.error) {
+        setSettings((settingsRes.data as StoreSettingsRecord | null) ?? null);
       }
-
-      const nextSettings = (settingsRes.data as StoreSettingsRecord | null) ?? null;
-      const nextTheme = (themeRes.data as WebsiteThemeRecord | null) ?? null;
-
-      setSettings(nextSettings);
-      setTheme(nextTheme);
-      applyThemeCssVariables(nextTheme);
-
-      const sectionMap: Record<string, HomepageSectionRecord> = {};
-      for (const sec of (sectionsRes.data ?? []) as HomepageSectionRecord[]) {
-        sectionMap[sec.section_key] = sec;
+      if (!themeRes.error) {
+        const nextTheme = (themeRes.data as WebsiteThemeRecord | null) ?? null;
+        setTheme(nextTheme);
+        applyThemeCssVariables(nextTheme);
       }
-      setSections(sectionMap);
+      if (!sectionsRes.error) {
+        const sectionMap: Record<string, HomepageSectionRecord> = {};
+        for (const sec of (sectionsRes.data ?? []) as HomepageSectionRecord[]) {
+          sectionMap[sec.section_key] = sec;
+        }
+        setSections(sectionMap);
+      }
+      if (!ratesRes.error) setMetalRates((ratesRes.data ?? []) as MetalRateRecord[]);
+      if (!metalsRes.error) setMetals((metalsRes.data ?? []) as MetalRecord[]);
+      if (!categoriesRes.error) setCategories((categoriesRes.data ?? []) as CategoryRecord[]);
+      if (!productsRes.error) setProducts((productsRes.data ?? []) as ProductRecord[]);
 
-      setMetalRates((ratesRes.data ?? []) as MetalRateRecord[]);
-      setMetals((metalsRes.data ?? []) as MetalRecord[]);
-      setCategories((categoriesRes.data ?? []) as CategoryRecord[]);
-      setProducts((productsRes.data ?? []) as ProductRecord[]);
+      setError(errors.length ? errors.join(' | ') : null);
     } catch (err) {
       const message =
         err instanceof Error
