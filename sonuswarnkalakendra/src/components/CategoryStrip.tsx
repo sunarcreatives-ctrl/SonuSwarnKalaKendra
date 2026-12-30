@@ -52,7 +52,7 @@ export function CategoryStrip() {
                 alt={category.name}
                 width={320}
                 height={320}
-                loading={index < 4 ? "eager" : "lazy"}
+                loading="eager"
                 fetchPriority={index < 4 ? "high" : "low"}
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
