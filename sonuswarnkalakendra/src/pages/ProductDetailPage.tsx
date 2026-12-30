@@ -196,12 +196,14 @@ export function ProductDetailPage() {
                   {discount}% OFF
                 </span>
               )}
-              <ImageWithFallback
-                src={activeImage}
-                fallbackSrc="/images/cat-gold-necklace.webp"
-                alt={product.name}
-                className="h-full w-full object-cover"
-              />
+              <div key={activeImageIndex} className="h-full w-full animate-gallery-slide">
+                <ImageWithFallback
+                  src={activeImage}
+                  fallbackSrc="/images/cat-gold-necklace.webp"
+                  alt={product.name}
+                  className="h-full w-full object-cover"
+                />
+              </div>
               {images.length > 1 && (
                 <>
                   <button
@@ -220,9 +222,19 @@ export function ProductDetailPage() {
                   >
                     <ChevronRight className="h-6 w-6" />
                   </button>
-                  <span className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">
-                    {activeImageIndex + 1} / {images.length}
-                  </span>
+                  <div
+                    className="absolute bottom-4 left-1/2 z-10 h-1.5 w-28 -translate-x-1/2 overflow-hidden rounded-full bg-white/65 shadow-md ring-1 ring-black/10"
+                    role="progressbar"
+                    aria-label="Product image progress"
+                    aria-valuemin={1}
+                    aria-valuemax={images.length}
+                    aria-valuenow={activeImageIndex + 1}
+                  >
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-burgundy to-gold-rich shadow-[0_0_8px_rgba(122,22,34,0.35)] transition-[width] duration-500 ease-out"
+                      style={{ width: ((activeImageIndex + 1) / images.length * 100) + '%' }}
+                    />
+                  </div>
                 </>
               )}
             </div>
