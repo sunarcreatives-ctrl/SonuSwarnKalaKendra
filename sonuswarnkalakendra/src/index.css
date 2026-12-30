@@ -44,6 +44,8 @@
 @layer components {
   /* Premium Golden Liquid Glass Button */
   .btn-golden-glass {
+    isolation: isolate;
+    color: #3a1f0d;
     @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-semibold tracking-wide transition-all duration-300 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55;
     color: #3a1f0d;
     background: linear-gradient(
@@ -65,6 +67,7 @@
 
   .btn-golden-glass::before {
     content: '';
+    z-index: -1;
     position: absolute;
     inset: 1px 2px auto 2px;
     height: 46%;
@@ -84,6 +87,8 @@
 
   /* Deep Burgundy Liquid Glass Button */
   .btn-burgundy-glass {
+    isolation: isolate;
+    color: #ffffff;
     @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55;
     background: linear-gradient(
       135deg,
@@ -103,6 +108,7 @@
 
   .btn-burgundy-glass::before {
     content: '';
+    z-index: -1;
     position: absolute;
     inset: 1px 3px auto 3px;
     height: 44%;
@@ -345,6 +351,7 @@ input:focus, select:focus, textarea:focus {
 /* Keep layered controls distinct: the topmost action gets a stronger glass edge */
 button button,
 a button {
+  color: inherit;
   border: 1px solid rgba(255,255,255,.88);
   box-shadow: 0 7px 17px rgba(65,28,18,.18), inset 0 1.5px 1px rgba(255,255,255,.96), inset 0 -2px 3px rgba(65,28,18,.12);
 }
