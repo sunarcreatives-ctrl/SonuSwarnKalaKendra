@@ -14,7 +14,7 @@ import { useCart } from '../contexts/CartContext';
 import { useToast } from '../contexts/ToastContext';
 import { ImageWithFallback } from './ImageWithFallback';
 
-export function ProductCard({ product }: { product: ProductRecord }) {
+export function ProductCard({ product, priority = false }: { product: ProductRecord; priority?: boolean }) {
   const { settings } = useStoreData();
   const { addToCart } = useCart();
   const { showToast } = useToast();
@@ -55,6 +55,10 @@ export function ProductCard({ product }: { product: ProductRecord }) {
           src={imageUrl}
           fallbackSrc="/images/cat-gold-necklace.webp"
           alt={product.name}
+          width={640}
+          height={480}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "low"}
           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
       </Link>
