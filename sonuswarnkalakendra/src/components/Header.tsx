@@ -67,11 +67,7 @@ export function Header() {
             <span>Gents</span>
           </NavLink>
 
-          <div
-            className="relative z-[100]"
-            onMouseEnter={() => setCategoriesOpen(true)}
-            onMouseLeave={() => setCategoriesOpen(false)}
-          >
+          <div className="relative z-[100]">
             <button
               type="button"
               onClick={() => setCategoriesOpen((prev) => !prev)}
