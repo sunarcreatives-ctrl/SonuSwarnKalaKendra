@@ -68,20 +68,23 @@ export function Header() {
           </NavLink>
 
           <div
-            className="relative"
+            className="relative z-[100]"
             onMouseEnter={() => setCategoriesOpen(true)}
             onMouseLeave={() => setCategoriesOpen(false)}
           >
             <button
               type="button"
               onClick={() => setCategoriesOpen((prev) => !prev)}
+              aria-haspopup="true"
+              aria-expanded={categoriesOpen}
               className="inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-medium text-espresso/90 transition hover:bg-gold/15 hover:text-burgundy"
             >
               <span>Categories</span>
               <ChevronDown className="h-3.5 w-3.5" />
             </button>
             {categoriesOpen && categories.length > 0 && (
-              <div className="glass-luxury-card absolute left-0 top-full mt-2 w-60 rounded-2xl p-2 shadow-luxury">
+              <div className="absolute left-0 top-full z-[110] w-60 pt-3">
+                <div className="glass-luxury-card relative rounded-2xl border border-gold/40 p-2 shadow-2xl">
                 {categories.map((cat) => (
                   <Link
                     key={cat.id}
@@ -92,6 +95,7 @@ export function Header() {
                     <span>{cat.name}</span>
                   </Link>
                 ))}
+                </div>
               </div>
             )}
           </div>
