@@ -39,6 +39,10 @@ export function MetalRateStrip() {
                 src={rate.icon_url}
                 fallbackSrc="/images/rate-gold-bars.svg"
                 alt={rate.label}
+                loading="eager"
+                fetchPriority="high"
+                width={128}
+                height={112}
                 className="h-full w-full object-contain"
               />
             </div>
