@@ -361,3 +361,50 @@ a button {
     transition: none !important;
   }
 }
+
+
+/* Critical readability override: keep all button labels above glass reflections */
+.btn-golden-glass,
+.btn-golden-glass:visited,
+.btn-golden-glass *,
+button.btn-golden-glass,
+button.btn-golden-glass * {
+  color: #3a1f0d !important;
+  -webkit-text-fill-color: #3a1f0d !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.48) !important;
+}
+.btn-burgundy-glass,
+.btn-burgundy-glass:visited,
+.btn-burgundy-glass *,
+button.btn-burgundy-glass,
+button.btn-burgundy-glass * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 2px rgba(45,0,8,.48) !important;
+}
+/* Do not let pseudo glass layers cover button labels */
+.btn-golden-glass::before,
+.btn-burgundy-glass::before {
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+.btn-golden-glass::after,
+.btn-burgundy-glass::after {
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+.btn-golden-glass > *,
+.btn-burgundy-glass > * {
+  position: relative;
+  z-index: 1;
+}
+/* Preserve strong glass finish while ensuring contrast on every button */
+button:not(.btn-golden-glass):not(.btn-burgundy-glass) {
+  color: #3b2118;
+}
+button:not(.btn-golden-glass):not(.btn-burgundy-glass) svg {
+  color: currentColor;
+  opacity: 1;
+}
