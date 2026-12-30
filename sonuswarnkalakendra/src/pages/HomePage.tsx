@@ -427,7 +427,7 @@ export function HomePage() {
                   title="Sonu Swarn Kala Kendra Store Location"
                   src={settings.google_maps_embed_url}
                   className="h-52 w-full border-0"
-                  loading="lazy"
+                  loading="eager"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
               </div>
