@@ -114,8 +114,7 @@ export function HeroBanner() {
               alt={title}
               width={1200}
               height={900}
-              loading="eager"
-              fetchPriority="high"
+              loading="lazy"
               className="h-full w-full object-cover object-center"
             />
           </div>
