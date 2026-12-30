@@ -138,7 +138,13 @@ export function HomePage() {
         {loading && featuredProducts.length === 0 ? (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[1, 2, 3, 4].map((idx) => (
-              <div key={idx} className="glass-luxury-card h-96 animate-pulse rounded-3xl" />
+              <div key={idx} className="glass-luxury-card rounded-3xl p-3.5">
+                <div className="image-skeleton-shell aspect-[4/3] animate-pulse rounded-2xl" />
+                <div className="mt-4 h-3 w-1/3 rounded-full bg-gold/20" />
+                <div className="mt-3 h-5 w-4/5 rounded-full bg-gold/20" />
+                <div className="mt-2 h-4 w-2/5 rounded-full bg-burgundy/10" />
+                <div className="mt-5 h-9 w-full rounded-full bg-gold/20" />
+              </div>
             ))}
           </div>
         ) : featuredProducts.length === 0 ? (
