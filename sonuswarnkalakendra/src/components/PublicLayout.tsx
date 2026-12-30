@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { CartDrawer } from './CartDrawer';
+import { ContactNumberPicker } from './ContactNumberPicker';
 
 export function PublicLayout() {
   return (
@@ -12,6 +13,7 @@ export function PublicLayout() {
       </main>
       <Footer />
       <CartDrawer />
+      <ContactNumberPicker />
     </div>
   );
 }
