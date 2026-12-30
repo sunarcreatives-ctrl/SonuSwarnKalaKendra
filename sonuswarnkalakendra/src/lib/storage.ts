@@ -51,7 +51,7 @@ export async function uploadWebsiteMedia(
   const { error: uploadError } = await supabase.storage
     .from(MEDIA_BUCKET)
     .upload(storagePath, file, {
-      cacheControl: '3600',
+      cacheControl: '31536000', // Unique storage paths make long-lived browser caching safe.
       upsert: false,
       contentType: file.type,
     });
