@@ -1,40 +1,45 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { MessageCircle, Phone, X } from 'lucide-react';
 
 const CONTACT_NUMBERS = [
-  { label: 'Call / WhatsApp 1', number: '9140475195' },
-  { label: 'Call / WhatsApp 2', number: '8400495890' },
+  { label: 'Phone number 1', number: '9140475195' },
+  { label: 'Phone number 2', number: '8400495890' },
 ];
 
 export function ContactNumberPicker() {
   const [selection, setSelection] = useState<{ kind: 'call' | 'whatsapp'; href: string } | null>(null);
 
-  const handleClickCapture = (event: MouseEvent<HTMLDivElement>) => {
-    const target = event.target as HTMLElement;
-    const link = target.closest('a');
-    const href = link?.getAttribute('href') || '';
-    if (!link) return;
+  useEffect(() => {
+    const interceptContactLinks = (event: MouseEvent | globalThis.MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest('a');
+      if (!link) return;
 
-    const isCall = href.startsWith('tel:');
-    const isWhatsApp = /wa\.me|whatsapp\.com/i.test(href) || link.getAttribute('aria-label') === 'WhatsApp';
-    if (!isCall && !isWhatsApp) return;
+      const href = link.getAttribute('href') || '';
+      const isCall = href.startsWith('tel:');
+      const isWhatsApp = /wa\\.me|whatsapp\\.com/i.test(href) || link.getAttribute('aria-label') === 'WhatsApp';
+      if (!isCall && !isWhatsApp) return;
 
-    event.preventDefault();
-    setSelection({ kind: isCall ? 'call' : 'whatsapp', href });
-  };
+      event.preventDefault();
+      setSelection({ kind: isCall ? 'call' : 'whatsapp', href });
+    };
+
+    document.addEventListener('click', interceptContactLinks, true);
+    return () => document.removeEventListener('click', interceptContactLinks, true);
+  }, []);
 
   const chooseNumber = (number: string) => {
     if (!selection) return;
     if (selection.kind === 'call') {
       window.location.href = `tel:+91${number}`;
     } else {
-      const original = selection.href;
       let message = '';
       try {
-        message = new URL(original, window.location.origin).search;
+        message = new URL(selection.href, window.location.origin).search;
       } catch {
-        // Use a clean direct WhatsApp link if the original URL is not valid.
+        // Continue with a clean WhatsApp link.
       }
       window.open(`https://wa.me/91${number}${message}`, '_blank', 'noopener,noreferrer');
     }
@@ -42,7 +47,7 @@ export function ContactNumberPicker() {
   };
 
   return (
-    <div onClickCapture={handleClickCapture}>
+    <>
       {selection && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 px-4 py-6 backdrop-blur-sm"
@@ -71,7 +76,7 @@ export function ContactNumberPicker() {
               </button>
             </div>
             <div className="mt-5 space-y-3">
-              {CONTACT_NUMBERS.map((item, index) => (
+              {CONTACT_NUMBERS.map((item) => (
                 <button
                   key={item.number}
                   type="button"
@@ -91,6 +96,6 @@ export function ContactNumberPicker() {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }
