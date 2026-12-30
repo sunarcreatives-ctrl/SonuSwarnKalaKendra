@@ -429,3 +429,27 @@ a[role="button"]:focus-visible * {
   color: #6b7280 !important;
   -webkit-text-fill-color: #6b7280 !important;
 }
+
+
+/* Soft blush-red feedback for clicked and focused controls */
+button:active,
+button:focus,
+button:focus-visible,
+a[role="button"]:active,
+a[role="button"]:focus,
+a[role="button"]:focus-visible {
+  background-color: rgba(220, 95, 105, 0.16) !important;
+  border-color: rgba(190, 55, 70, 0.42) !important;
+  color: #6b2630 !important;
+  -webkit-text-fill-color: #6b2630 !important;
+  box-shadow: 0 0 0 3px rgba(210, 75, 90, 0.12), inset 0 1px 0 rgba(255,255,255,.72) !important;
+}
+button:active *,
+button:focus *,
+button:focus-visible *,
+a[role="button"]:active *,
+a[role="button"]:focus *,
+a[role="button"]:focus-visible * {
+  color: #6b2630 !important;
+  -webkit-text-fill-color: #6b2630 !important;
+}
