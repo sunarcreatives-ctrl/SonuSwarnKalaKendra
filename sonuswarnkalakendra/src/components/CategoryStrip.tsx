@@ -39,7 +39,7 @@ export function CategoryStrip() {
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-        {categories.map((category) => (
+        {categories.map((category, index) => (
           <Link
             key={category.id}
             to={`/categories/${category.slug}`}
@@ -50,6 +50,10 @@ export function CategoryStrip() {
                 src={category.image_url}
                 fallbackSrc="/images/cat-gold-necklace.webp"
                 alt={category.name}
+                width={320}
+                height={320}
+                loading={index < 4 ? "eager" : "lazy"}
+                fetchPriority={index < 4 ? "high" : "low"}
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
             </div>
