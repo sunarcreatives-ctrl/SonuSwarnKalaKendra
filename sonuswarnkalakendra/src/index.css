@@ -505,3 +505,43 @@ header nav a:focus-visible * {
   isolation: isolate;
   position: relative;
 }
+
+
+/* Final contrast repair for every Gold/Burgundy/Category pill across the site.
+   Selected pills must never render white-on-white; unselected pills use dark text. */
+button.btn-burgundy-glass,
+a.btn-burgundy-glass,
+.btn-burgundy-glass {
+  background: linear-gradient(135deg, #c93649 0%, #a91e33 52%, #7a1622 100%) !important;
+  background-color: #a91e33 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,.88) !important;
+  text-shadow: 0 1px 2px rgba(50,0,8,.42) !important;
+}
+button.btn-burgundy-glass *,
+a.btn-burgundy-glass *,
+.btn-burgundy-glass * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+}
+button.glass-gold-pill,
+a.glass-gold-pill,
+.glass-gold-pill {
+  color: #3b2118 !important;
+  -webkit-text-fill-color: #3b2118 !important;
+}
+button.glass-gold-pill *,
+a.glass-gold-pill *,
+.glass-gold-pill * {
+  color: #3b2118 !important;
+  -webkit-text-fill-color: #3b2118 !important;
+}
+/* Ensure glass sheen stays behind label text for all reusable pill buttons. */
+.btn-burgundy-glass::before,
+.btn-burgundy-glass::after,
+.btn-golden-glass::before,
+.btn-golden-glass::after {
+  pointer-events: none !important;
+}
