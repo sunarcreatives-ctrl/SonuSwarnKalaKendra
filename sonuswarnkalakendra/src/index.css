@@ -697,3 +697,66 @@ body::after {
     opacity: .16;
   }
 }
+
+
+/* Admin mobile layout: contain wide forms, tables and action rows inside the viewport. */
+.admin-shell,
+.admin-shell * {
+  min-width: 0;
+}
+.admin-shell .admin-main {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.admin-shell .admin-main > * {
+  max-width: 100%;
+}
+.admin-shell .glass-luxury-card {
+  max-width: 100%;
+}
+.admin-shell .admin-main input,
+.admin-shell .admin-main select,
+.admin-shell .admin-main textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.admin-shell .admin-main button,
+.admin-shell .admin-main a {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.admin-shell .admin-main table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.admin-shell .admin-main [class*="grid-cols-"] {
+  min-width: 0;
+}
+.admin-shell .admin-main [class*="flex"] {
+  min-width: 0;
+}
+@media (max-width: 639px) {
+  .admin-shell .admin-main {
+    font-size: 14px;
+  }
+  .admin-shell .admin-main .glass-luxury-card {
+    border-radius: 18px;
+    padding: 14px;
+  }
+  .admin-shell .admin-main button,
+  .admin-shell .admin-main a {
+    min-height: 40px;
+  }
+  .admin-shell .admin-main [class*="gap-"] {
+    row-gap: 12px;
+  }
+  .admin-shell header {
+    position: sticky;
+  }
+}
