@@ -3,12 +3,10 @@ import type { CapacitorConfig } from '@capacitor/cli';
 const config: CapacitorConfig = {
   appId: 'in.sonuswarnkalakendra.admin',
   appName: 'Sonu Swarn Admin',
+  // Bundle the built app inside the APK. Do not depend on a remote URL:
+  // the admin shell must be able to launch without an internet connection.
   webDir: 'dist',
-  server: {
-    url: 'https://www.sonuswarnkalakendra.in/admin',
-    cleartext: false,
-    androidScheme: 'https',
-  },
+  androidScheme: 'https',
 };
 
 export default config;
