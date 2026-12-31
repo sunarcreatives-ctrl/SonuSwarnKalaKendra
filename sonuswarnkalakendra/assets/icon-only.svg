@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="gold"><stop stop-color="#fff0a8"/><stop offset=".48" stop-color="#d7ad52"/><stop offset="1" stop-color="#80531b"/></radialGradient>
+ <g id="flower" fill="none" stroke="url(#gold)" stroke-width="5">
+  <circle r="17"/><circle r="8"/><path d="M0-29 Q15-18 0-8 Q-15-18 0-29 M29 0 Q18 15 8 0 Q18-15 29 0 M0 29 Q-15 18 0 8 Q15 18 0 29 M-29 0 Q-18-15-8 0 Q-18 15-29 0"/>
+ </g>
+ <g id="leaf" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"><path d="M0 0 Q-25-25 -45-12 Q-35 10 0 0 M0 0 Q25-25 45-12 Q35 10 0 0 M0 0 Q0-30 0-44"/></g>
+</defs>
+<rect width="512" height="512" fill="#030303"/>
+<circle cx="256" cy="256" r="174" fill="none" stroke="url(#gold)" stroke-width="7"/>
+<circle cx="256" cy="256" r="157" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<circle cx="256" cy="256" r="143" fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-dasharray="11 6"/>
+<g transform="translate(256 256)" stroke="url(#gold)" fill="none" stroke-width="4">
+ <path d="M0-208 C16-192 20-176 0-160 C-20-176-16-192 0-208Z"/>
+ <path d="M0 208 C16 192 20 176 0 160 C-20 176-16 192 0 208Z"/>
+ <path d="M-208 0 C-192-16-176-20-160 0 C-176 20-192 16-208 0Z"/>
+ <path d="M208 0 C192-16 176-20 160 0 C176 20 192 16 208 0Z"/>
+</g>
+<g>
+ <use href="#flower" transform="translate(256 57) scale(1.05)"/>
+ <use href="#flower" transform="translate(256 455) scale(1.05)"/>
+ <use href="#flower" transform="translate(57 256) scale(1.05)"/>
+ <use href="#flower" transform="translate(455 256) scale(1.05)"/>
+ <use href="#flower" transform="translate(119 119)"/>
+ <use href="#flower" transform="translate(393 119)"/>
+ <use href="#flower" transform="translate(119 393)"/>
+ <use href="#flower" transform="translate(393 393)"/>
+ <use href="#leaf" transform="translate(82 190) rotate(-30)"/>
+ <use href="#leaf" transform="translate(430 190) rotate(30)"/>
+ <use href="#leaf" transform="translate(82 322) rotate(30)"/>
+ <use href="#leaf" transform="translate(430 322) rotate(-30)"/>
+</g>
+<text x="256" y="321" text-anchor="middle" font-family="Georgia,serif" font-size="230" font-style="italic" fill="url(#gold)" stroke="#c49a47" stroke-width="1">S</text>
+<path d="M256 292 L302 326 L256 360 L210 326Z" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<path d="M210 326H302 M232 310L245 343L256 292L267 343L280 310" fill="none" stroke="url(#gold)" stroke-width="3"/>
+</svg>
