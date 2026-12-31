@@ -18,6 +18,10 @@ permissions:
 jobs:
   android-debug-apk:
     runs-on: ubuntu-latest
+    env:
+      VITE_SUPABASE_URL: https://shndvvqrxrufivlpwojg.supabase.co
+      VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_8GuYnu-e-tnqbLGY5Zf8xg_n7Dz0qH6
+      VITE_SITE_URL: https://www.sonuswarnkalakendra.in
     defaults:
       run:
         working-directory: sonuswarnkalakendra
