@@ -45,11 +45,10 @@ jobs:
         run: npm run build
 
       - name: Install Capacitor Android tooling
-        run: npm install --no-save --package-lock=false @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7
+        run: npm install --no-save --package-lock=false @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor/assets sharp
 
       - name: Prepare Android launcher icon
         run: |
-          npm install --no-save --package-lock=false @capacitor/assets sharp
           mkdir -p assets
           node --input-type=module <<'NODE'
           import sharp from 'sharp';
