@@ -182,11 +182,11 @@ export function AdminPage() {
   const enabledRateCount = adminRates.filter((r) => r.is_enabled).length;
 
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="admin-shell min-h-screen min-w-0 overflow-x-hidden bg-cream">
       {/* Top Admin Header */}
       <header className="sticky top-0 z-40 border-b border-gold/40 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-7xl min-w-0 flex-wrap items-center justify-between gap-3 px-3 py-3 sm:flex-nowrap sm:px-6 lg:px-8">
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileNavOpen((prev) => !prev)}
@@ -200,21 +200,21 @@ export function AdminPage() {
               storeName={settings?.store_name || 'Sonu Swarn Kala Kendra'}
               size="sm"
             />
-            <div>
-              <p className="font-display text-sm font-bold text-burgundy sm:text-base">
+            <div className="min-w-0">
+              <p className="truncate font-display text-sm font-bold text-burgundy sm:text-base">
                 {settings?.store_name || 'Sonu Swarn Kala Kendra'} — Admin
               </p>
-              <p className="text-[11px] text-espresso/65">
+              <p className="truncate text-[10px] text-espresso/65 sm:text-[11px]">
                 Signed in as {adminProfile?.full_name} ({adminProfile?.email})
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex w-full items-center justify-end gap-2 sm:w-auto">
             <Link
               to="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-cream px-3.5 py-1.5 text-xs font-semibold text-espresso hover:border-burgundy hover:text-burgundy"
+              className="inline-flex min-w-0 items-center justify-center gap-1.5 rounded-full border border-gold/50 bg-cream px-3 py-2 text-[11px] font-semibold text-espresso hover:border-burgundy hover:text-burgundy sm:px-3.5 sm:text-xs"
             >
               <span>View Storefront</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -222,7 +222,7 @@ export function AdminPage() {
             <button
               type="button"
               onClick={() => void handleLogout()}
-              className="btn-burgundy-glass px-4 py-1.5 text-xs"
+              className="btn-burgundy-glass shrink-0 px-3 py-2 text-xs sm:px-4"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Logout</span>
@@ -231,7 +231,7 @@ export function AdminPage() {
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="mx-auto grid w-full max-w-7xl min-w-0 grid-cols-1 gap-4 px-3 py-4 sm:gap-6 sm:px-6 sm:py-6 lg:grid-cols-12 lg:px-8">
         {/* Sidebar */}
         <aside
           className={`${
@@ -240,7 +240,7 @@ export function AdminPage() {
         >
           <nav
             aria-label="Admin sections"
-            className="glass-luxury-card sticky top-20 space-y-1 rounded-3xl p-3"
+            className="glass-luxury-card max-h-[min(70vh,620px)] overflow-y-auto rounded-2xl p-2 sm:rounded-3xl sm:p-3 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)]"
           >
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -279,7 +279,7 @@ export function AdminPage() {
         </aside>
 
         {/* Main Panel */}
-        <main className="lg:col-span-9">
+        <main className="admin-main min-w-0 max-w-full lg:col-span-9">
           {loadingAdminData && adminProducts.length === 0 ? (
             <div className="glass-luxury-card flex h-72 items-center justify-center rounded-3xl">
               <div className="text-center">
