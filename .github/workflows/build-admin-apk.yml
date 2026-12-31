@@ -49,11 +49,16 @@ jobs:
 
       - name: Prepare Android launcher icon
         run: |
-          npm install --no-save --package-lock=false @capacitor/assets
+          npm install --no-save --package-lock=false @capacitor/assets sharp
           mkdir -p assets
-          convert assets/icon-only.svg -resize 1024x1024 assets/icon-only.png
-          cp assets/icon-only.png assets/icon-foreground.png
-          convert -size 1024x1024 xc:'#030303' assets/icon-background.png
+          node --input-type=module <<'NODE'
+          import sharp from 'sharp';
+          const svg = Buffer.from(await (await import('node:fs/promises')).readFile('assets/icon-only.svg'));
+          await sharp(svg).resize(1024, 1024).png().toFile('assets/icon-only.png');
+          await sharp({ create: { width: 1024, height: 1024, channels: 4, background: '#030303' } })
+            .png().toFile('assets/icon-background.png');
+          await sharp('assets/icon-only.png').png().toFile('assets/icon-foreground.png');
+          NODE
           npx capacitor-assets generate --android --assetPath assets
 
       - name: Generate Android project
