@@ -8,6 +8,7 @@ on:
       - 'sonuswarnkalakendra/capacitor.config.ts'
       - '.github/workflows/build-admin-apk.yml'
       - 'sonuswarnkalakendra/src/**'
+      - 'sonuswarnkalakendra/assets/**'
       - 'sonuswarnkalakendra/package*.json'
   workflow_dispatch:
 
@@ -45,6 +46,15 @@ jobs:
 
       - name: Install Capacitor Android tooling
         run: npm install --no-save --package-lock=false @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7
+
+      - name: Prepare Android launcher icon
+        run: |
+          npm install --no-save --package-lock=false @capacitor/assets
+          mkdir -p assets
+          convert assets/icon-only.svg -resize 1024x1024 assets/icon-only.png
+          cp assets/icon-only.png assets/icon-foreground.png
+          convert -size 1024x1024 xc:'#030303' assets/icon-background.png
+          npx capacitor-assets generate --android --assetPath assets
 
       - name: Generate Android project
         run: npx cap add android
