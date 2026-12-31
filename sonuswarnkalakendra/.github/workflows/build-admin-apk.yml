@@ -3,7 +3,7 @@ name: Build Sonu Swarn Admin APK
 on:
   push:
     branches:
-      - build/android-admin-apk
+      - main
   workflow_dispatch:
 
 permissions:
