@@ -52,11 +52,15 @@ jobs:
           mkdir -p assets
           node --input-type=module <<'NODE'
           import sharp from 'sharp';
-          const svg = Buffer.from(await (await import('node:fs/promises')).readFile('assets/icon-only.svg'));
+          const svgText = await (await import('node:fs/promises')).readFile('assets/icon-only.svg', 'utf8');
+          const svg = Buffer.from(svgText);
+          // Keep a full-bleed icon for legacy launchers, but make the adaptive
+          // foreground transparent so Android can show the gold mark over its background.
+          const foregroundSvg = Buffer.from(svgText.replace('<rect width="512" height="512" fill="#030303"/>', ''));
           await sharp(svg).resize(1024, 1024).png().toFile('assets/icon-only.png');
           await sharp({ create: { width: 1024, height: 1024, channels: 4, background: '#030303' } })
             .png().toFile('assets/icon-background.png');
-          await sharp('assets/icon-only.png').png().toFile('assets/icon-foreground.png');
+          await sharp(foregroundSvg).resize(1024, 1024).png().toFile('assets/icon-foreground.png');
           NODE
           npx capacitor-assets generate --android --assetPath assets
 
